@@ -1,4 +1,6 @@
-# MIDI Learn for the MPC Live III
+# MIDI Learn for the MPC Live III (beta)
+
+> **This is a beta.** It works for its author but is still being tested: expect bugs and changes. Save your project first, and try it at home before a gig. [Tell me what you find](../../issues).
 
 **Every learn in one place, sorted by controller. Learn live, without reloading the project.**
 
@@ -56,7 +58,7 @@ ssh root@MPC_ADDRESS sh /data/MIDI-Learn-0.8.0/installer.sh
 
 ## Status
 
-Used by its author on one MPC Live III with MPC OS 3.11: the learn, the launcher, the Locate shortcut and the banner were tried up to version 0.7. Version 0.8 adds the red MPC mark and has passed the simulations. Reports are welcome: open an [issue](../../issues).
+**Beta.** Used by its author on one MPC Live III with MPC OS 3.11: the learn, the launcher, the Locate shortcut and the banner were tried up to version 0.7. Version 0.8 adds the red MPC mark and has passed the simulations. Reports are welcome: open an [issue](../../issues).
 
 **Use it at your own risk.** It loads a library into the MPC program and draws over its screen, which Akai does not support: an MPC OS update can break it. After three failed starts in a row, the module switches itself off. It is not made or supported by Akai / inMusic. Save your project first.
 
@@ -83,6 +85,8 @@ MIT licence, see [LICENSE](LICENSE) and [licenses](licenses).
 ---
 
 ## En français
+
+> **Version bêta.** Elle marche chez son auteur, mais elle est encore en test : attendez-vous à des bugs et à des changements. Enregistrez d'abord votre projet, et essayez-la chez vous avant une soirée. [Dites-moi ce que vous trouvez](../../issues).
 
 **Tous vos learns au même endroit, rangés par contrôleur. On apprend en direct, sans recharger le projet.**
 
