@@ -1,0 +1,3 @@
+ADDIN_ID=midi-learn
+ADDIN_NAME="MIDI Learn ABRACADABJA"
+ADDIN_SO=midi_learn.so

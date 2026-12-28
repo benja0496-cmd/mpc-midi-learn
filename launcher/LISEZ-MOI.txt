@@ -1,0 +1,12 @@
+MIDI Learn (ABRACADABJA) 0.8 - launcher
+
+Le moteur demarre tout seul avec la MPC. Le launcher ne fait qu'ouvrir l'ecran, par-dessus la MPC, sans l'arreter.
+Pour ouvrir sans craquement : le raccourci « MIDI Learn » de MPC Remap Control (double appui sur Locate). Le meme geste referme.
+Pour que ce raccourci ouvre de nouveau l'ecran d'origine : creer un fichier vide /data/mpc-addins/midi-learn/sans-raccourci
+Il faut Addin Restore (Open MPC). Si l'icone n'ouvre rien : eteignez et rallumez la MPC, puis touchez-la de nouveau.
+
+Couper seulement l'ecran du launcher : creer un fichier vide /data/mpc-addins/midi-learn/sans-ecran, puis redemarrer.
+Tout retirer : sh /data/mpc-addins/midi-learn/retirer.sh, puis supprimer ce dossier.
+
+L'affichage par-dessus la MPC vient de Open MPC Plugin Manager (poloq, licence MIT, voir Module/).
+Cette methode n'est pas prevue par Akai : une mise a jour de la MPC peut la casser.

@@ -1,0 +1,18 @@
+{
+  "name": "MIDI Learn",
+  "manufacturer": "ABRACADABJA",
+  "version": "0.8.0",
+  "sdk-version": "1.2",
+  "format": "vst2",
+  "kind": "instrument",
+  "uid": "MLab",
+  "numInputs": 0,
+  "numOutputs": 2,
+  "category": "Utility",
+  "file32": "VST/midilearn-arm32.so",
+  "file64": "VST/midilearn-arm64.so",
+  "description": "MIDI Learn par controleur et par plugin (aucun son).",
+  "author": "ABRACADABJA",
+  "url": "",
+  "license": "MIT"
+}
