@@ -33,7 +33,7 @@ By **ABRACADABJA**. The interface is in French for now. [Version française plus
 
 ## Install
 
-1. Download the zip from the [releases](../../releases) and unzip it.
+1. Download [MIDI-Learn-0.8.0-MPC-Live-III.zip](https://github.com/benja0496-cmd/mpc-midi-learn/raw/main/download/MIDI-Learn-0.8.0-MPC-Live-III.zip) and unzip it.
 2. With no music playing, send the folder to the MPC and run the installer (use your MPC's address):
 
 ```
@@ -97,7 +97,7 @@ MIT licence, see [LICENSE](LICENSE) and [licenses](licenses).
 
 **Il faut** une MPC Live III en MPC OS 3.11, Addin Restore (Open MPC), l'accès SSH en root et les Enhancements activés.
 
-**Installation :** téléchargez le zip dans les [releases](../../releases), décompressez-le, puis, sans musique en cours, lancez les deux commandes de la partie [Install](#install). Enregistrez votre projet, éteignez et rallumez la MPC.
+**Installation :** téléchargez [le zip](https://github.com/benja0496-cmd/mpc-midi-learn/raw/main/download/MIDI-Learn-0.8.0-MPC-Live-III.zip), décompressez-le, puis, sans musique en cours, lancez les deux commandes de la partie [Install](#install). Enregistrez votre projet, éteignez et rallumez la MPC.
 
 **Ouvrir la page :** l'icône **MIDI Learn** dans MENU, ou la vue « MIDI Learn » de MPC Remap Control (double appui sur Locate au départ), qui évite le léger craquement de l'icône.
 
