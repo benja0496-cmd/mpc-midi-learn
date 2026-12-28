@@ -12,6 +12,7 @@ extern "C" {
 void affiche_debut(void);                                   // depuis learn.c, au demarrage
 void learn_journal(const char *texte);                      // learn.c
 int learn_sans_raccourci(void);
+int affiche_remap(void);                                    // 1 : MPC Remap Control est charge, son raccourci ouvre la page
 int page_ouvrir(void);                                      // 0 : prete
 int page_tour(uint32_t *px);                                // 1 : px a change
 int page_toucher(int bas, int avant, int x, int y);         // 1 : fermer

@@ -5,7 +5,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define ML_VERSION 3
+#define ML_VERSION 4
 enum { ML_NOTE = 1, ML_CC = 2, ML_BEND = 3 };
 enum { ML_DIRECT, ML_INVERSE, ML_BASCULE, ML_RELATIF, ML_NMODES };
 enum { MK_INCONNU, MK_BOUTON, MK_POT, MK_ENC2, MK_ENCS, MK_ENC64, MK_N };   /* encodeurs : 1/127, 1/65, 65/63 */
@@ -37,6 +37,7 @@ struct ml_api {
     void (*reload)(void);
     void (*project)(char *text, int n);
     void (*rearm)(void);
+    int (*lang)(int l);                                 /* langue de l'ecran : 0 francais, 1 anglais ; -1 : lire seulement */
 };
 const struct ml_api *ml_api(void);
 #ifdef __cplusplus

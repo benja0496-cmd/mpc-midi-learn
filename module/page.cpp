@@ -25,9 +25,9 @@ public:
         t_ = reinterpret_cast<const Tete*>(page_dat);
         e_ = reinterpret_cast<const Elem*>(page_dat + t_->elems);
         brancher(ml_api());
-        val_[P_ALL] = 1; val_[P_SEL] = NROW; val_[P_WSEL] = NWIN;
+        val_[P_ALL] = 1; val_[P_LANG] = 1; val_[P_SEL] = NROW; val_[P_WSEL] = NWIN;
     }
-    void ouvrir() { force_ = true; appui_ = -1; geste_ = NACT; sale_ = true; }
+    void ouvrir() { push(P_REMAP, affiche_remap()); force_ = true; appui_ = -1; geste_ = NACT; sale_ = true; }
     bool tour1(uint32_t* px)
     {
         const long long t = nowMs();
@@ -72,7 +72,8 @@ public:
     }
     bool bandeau(uint32_t* px, bool tout)                                                   // LEARN actif, page fermee
     {
-        ml_row m{}; std::string t = "Bougez une commande";
+        ml_row m{}; en_ = api_->lang(-1) != 0;
+        std::string t = tr("Bougez une commande", "Move a control");
         if (api_->moved(&m))
         {
             const int r = api_->rev();
@@ -81,7 +82,7 @@ public:
                 bid_ = m.id; brev_ = r; bnom_.clear();
                 if (m.id) { brut_.resize(2048); const int n = api_->rows(brut_.data(), 2048); for (int i = 0; i < n; ++i) if (brut_[i].id == m.id) { bnom_ = brut_[i].param; break; } }
             }
-            t = commande(m) + (bnom_.empty() ? "  :  touchez un paramètre" : "  »  " + bnom_);
+            t = commande(m) + (bnom_.empty() ? std::string(tr("  :  touchez un paramètre", ":  touch a parameter")) : "  »  " + bnom_);
         }
         if (!tout && t == bandeau_) return false;
         bandeau_ = t;

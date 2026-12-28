@@ -39,6 +39,10 @@ public:
     virtual ~Ecran() = default;
 
 protected:
+    bool en_ = true;                                                         // langue : anglais, sinon francais
+    const char* tr(const char* fr, const char* en) const { return en_ ? en : fr; }
+
+protected:
     virtual void push(int i, int v) = 0;                                     // un parametre (ids.h)
     virtual void texte(int i, const std::string& s, bool force) = 0;         // un texte
 
@@ -126,15 +130,15 @@ protected:
         for (const Ligne& l : lignes_) if (sel_ && l.r.id == sel_) return &l;
         return nullptr;
     }
-    static const char* modeDe(const ml_row& r)
+    const char* modeDe(const ml_row& r) const
     {
-        static const char* const m[] = {"Direct", "Inversé", "Bascule", "Relatif"};
-        return neuf(r) ? "" : r.mpc ? "MPC" : m[r.mode & 3];
+        static const char* const m[2][4] = {{"Direct", "Inversé", "Bascule", "Relatif"}, {"Direct", "Inverted", "Toggle", "Relative"}};
+        return neuf(r) ? "" : r.mpc ? "MPC" : m[en_][r.mode & 3];
     }
-    static const char* genreDe(const ml_row& r)
+    const char* genreDe(const ml_row& r) const
     {
-        static const char* const g[] = {"", "bouton", "potentiomètre", "encodeur", "encodeur", "encodeur"};
-        return g[r.genre < MK_N ? r.genre : 0];
+        static const char* const g[2][6] = {{"", "bouton", "potentiomètre", "encodeur", "encodeur", "encodeur"}, {"", "button", "pot", "encoder", "encoder", "encoder"}};
+        return g[en_][r.genre < MK_N ? r.genre : 0];
     }
     void aller(uint32_t id)                          // choisit et montre une ligne ; garde l'onglet si elle y est
     {
@@ -174,7 +178,7 @@ protected:
             int c = 0;
             if (la) for (const Ligne& l : lignes_) c += n == l.r.dev && !neuf(l.r);
             push(P_IMG + i, la ? (n.empty() ? 6 : dessinDe(n)) + (!tous_ && n == dev_ ? NART : 0) : NIMG - 1);
-            texte(T_NAME + i, la ? (n.empty() ? "Non attribués" : n) : "", force);
+            texte(T_NAME + i, la ? (n.empty() ? tr("Non attribués", "Unassigned") : n) : "", force);
             texte(T_COUNT + i, la ? std::to_string(c) : "", force);
         }
         { int c = 0; for (const Ligne& l : lignes_) c += !neuf(l.r); texte(T_ALLN, std::to_string(c), force); }
@@ -190,10 +194,10 @@ protected:
             if (k < (int)o.size())
             {
                 const Ligne& l = lignes_[o[k]];
-                c[0] = l.r.dev[0] ? l.r.dev : "Non attribué"; c[1] = commande(l.r); c[2] = std::to_string(l.r.ch);
-                c[3] = neuf(l.r) ? (ecoute_ ? "à relier…" : "libre") : l.r.plugin; c[4] = neuf(l.r) ? "" : vide(l.r) ? "Vide" : l.r.param; c[5] = modeDe(l.r);
-                c[6] = l.aussi ? "aussi MPC" : l.commandes > 1 ? std::to_string(l.commandes) + " commandes" : l.cibles > 1 ? std::to_string(l.cibles) + " cibles" : "";
-                if (l.aussi && l.r.mpc) c[6] = "repris";
+                c[0] = l.r.dev[0] ? l.r.dev : tr("Non attribué", "Unassigned"); c[1] = commande(l.r); c[2] = std::to_string(l.r.ch);
+                c[3] = neuf(l.r) ? (ecoute_ ? tr("à relier…", "to link…") : tr("libre", "free")) : l.r.plugin; c[4] = neuf(l.r) ? "" : vide(l.r) ? tr("Vide", "Empty") : l.r.param; c[5] = modeDe(l.r);
+                c[6] = l.aussi ? tr("aussi MPC", "also MPC") : l.commandes > 1 ? std::to_string(l.commandes) + tr(" commandes", " controls") : l.cibles > 1 ? std::to_string(l.cibles) + tr(" cibles", " targets") : "";
+                if (l.aussi && l.r.mpc) c[6] = tr("repris", "taken");
                 if (l.r.id == sel_) s = i;
             }
             const bool rouge = c[5] == "MPC";                         // learn d'origine de la MPC : le mot est dans l'etiquette rouge
@@ -206,6 +210,7 @@ protected:
         push(P_KIND, !l || s == NROW || neuf(l->r) ? 0 : l->r.mpc ? 2 : 1);
         texte(T_PAGE, std::to_string(page_ + 1) + " / " + std::to_string(pages), force);
         push(P_ALL, tous_);
+        push(P_LANG, en_);
         push(P_TAB, onglet_);
         infos(l && s < NROW ? l : nullptr, o.empty(), force);
         fenetre(force);
@@ -241,16 +246,16 @@ protected:
         const int pages = std::max(1, ((int)o.size() + NWIN - 1) / NWIN);
         pageFen_ = std::min(pageFen_, pages - 1);
         if (surFen_ && nowMs() > finSur_) surFen_ = 0;
-        const std::string qui = commande(ref_) + " canal " + std::to_string(ref_.ch);
+        const std::string qui = commande(ref_) + tr(" canal ", " channel ") + std::to_string(ref_.ch);
         std::string t, i2;
         if (fenetre_)
         {
-            t = genreFen_ == FONCTION ? std::string(ref_.plugin) + ", " + ref_.param + " : " + std::to_string(o.size()) + (o.size() > 1 ? " commandes" : " commande")
-              : genreFen_ == COMMANDE ? std::string(ref_.dev[0] ? ref_.dev : "?") + " " + qui + " : " + std::to_string(o.size()) + (o.size() > 1 ? " cibles" : " cible")
-                                      : std::string(ref_.param) + " : relié ici et dans la MPC";
+            t = genreFen_ == FONCTION ? std::string(ref_.plugin) + ", " + ref_.param + tr(" : ", ": ") + std::to_string(o.size()) + (o.size() > 1 ? tr(" commandes", " controls") : tr(" commande", " control"))
+              : genreFen_ == COMMANDE ? std::string(ref_.dev[0] ? ref_.dev : "?") + " " + qui + tr(" : ", ": ") + std::to_string(o.size()) + (o.size() > 1 ? tr(" cibles", " targets") : tr(" cible", " target"))
+                                      : std::string(ref_.param) + tr(" : relié ici et dans la MPC", ": linked here and in the MPC");
             bool mpc = false;
             for (int k : o) mpc = mpc || lignes_[k].r.mpc;
-            i2 = o.size() < 2 ? "Il n'y a plus de doublon." : mpc ? "Les lignes MPC se suppriment dans la page MIDI Learn de la MPC." : "Bougez un bouton : sa ligne s'allume.";
+            i2 = o.size() < 2 ? tr("Il n'y a plus de doublon.", "No duplicate left.") : mpc ? tr("Les lignes MPC se suppriment dans la page MIDI Learn de la MPC.", "MPC rows are deleted in the MPC's own MIDI Learn page.") : tr("Bougez un bouton : sa ligne s'allume.", "Move a control: its row lights up.");
         }
         texte(T_WTITLE, t, force);
         int s = NWIN;
@@ -262,7 +267,7 @@ protected:
             if (k < (int)o.size())
             {
                 const ml_row& r = lignes_[o[k]].r;
-                c[0] = r.dev[0] ? r.dev : "Non attribué"; c[1] = commande(r); c[2] = std::to_string(r.ch); c[3] = r.plugin; c[4] = r.param; c[5] = modeDe(r);
+                c[0] = r.dev[0] ? r.dev : tr("Non attribué", "Unassigned"); c[1] = commande(r); c[2] = std::to_string(r.ch); c[3] = r.plugin; c[4] = r.param; c[5] = modeDe(r);
                 b = r.mpc ? 3 : r.id == surFen_ ? 2 : 1;
                 if (r.id == selFen_) s = i;
             }
@@ -289,26 +294,26 @@ protected:
     void infos(const Ligne* l, bool rien, bool force)
     {
         std::string a, b;
-        const std::string bouton = std::string(bouge_.dev) + " " + commande(bouge_) + " canal " + std::to_string(bouge_.ch) + (*genreDe(bouge_) ? std::string(" (") + genreDe(bouge_) + ")" : "");
-        if (ecoute_ && !geste_la_) { a = "Bougez un bouton de votre contrôleur."; }
-        else if (ecoute_ && !bouge_.id) { a = bouton + " : touchez maintenant un paramètre dans un plugin."; b = "Le dernier touché sera relié."; }
+        const std::string bouton = std::string(bouge_.dev) + " " + commande(bouge_) + tr(" canal ", " channel ") + std::to_string(bouge_.ch) + (*genreDe(bouge_) ? std::string(" (") + genreDe(bouge_) + ")" : "");
+        if (ecoute_ && !geste_la_) { a = tr("Bougez un bouton de votre contrôleur.", "Move a control on your controller."); }
+        else if (ecoute_ && !bouge_.id) { a = bouton + tr(" : touchez maintenant un paramètre dans un plugin.", ": now touch a parameter in a plugin."); b = tr("Le dernier touché sera relié.", "The last one touched is linked."); }
         else if (ecoute_)
         {
-            a = bouton + " est relié.";
+            a = bouton + tr(" est relié.", " is linked.");
             for (const Ligne& x : lignes_) if (x.r.id == bouge_.id) a = bouton + " > " + x.r.plugin + ", " + x.r.param;
-            b = "Bougez le bouton suivant.";
+            b = tr("Bougez le bouton suivant.", "Move the next control.");
         }
         else if (!note_.empty() && nowMs() < noteFin_) a = note_;
         else if (l)
         {
             const ml_row& r = l->r;
-            const std::string qui = commande(r) + " canal " + std::to_string(r.ch);
-            if (neuf(r)) a = std::string(r.dev) + " " + qui + " : libre. Touchez LEARN pour le relier.";
-            else if (vide(r)) a = qui + " : ce learn de la MPC n'a plus de cible.";
-            else if (l->aussi) a = r.mpc ? "Déjà repris ici : supprimez-le dans la MPC pour ne pas agir deux fois." : "Ce learn existe aussi dans la MPC : supprimez-le là-bas.";
+            const std::string qui = commande(r) + tr(" canal ", " channel ") + std::to_string(r.ch);
+            if (neuf(r)) a = std::string(r.dev) + " " + qui + tr(" : libre. Touchez LEARN pour le relier.", ": free. Press LEARN to link it.");
+            else if (vide(r)) a = qui + tr(" : ce learn de la MPC n'a plus de cible.", ": this MPC learn has no target left.");
+            else if (l->aussi) a = r.mpc ? tr("Déjà repris ici : supprimez-le dans la MPC pour ne pas agir deux fois.", "Already taken here: delete it in the MPC so it does not act twice.") : tr("Ce learn existe aussi dans la MPC : supprimez-le là-bas.", "This learn also exists in the MPC: delete it there.");
             else if (l->commandes > 1)
             {
-                a = std::string(r.param) + " répond à : ";
+                a = std::string(r.param) + tr(" répond à : ", " answers to: ");
                 bool un = false;
                 for (const Ligne& x : lignes_)
                     if (x.r.mpc == r.mpc && mince(x.r.plugin) == mince(r.plugin) && mince(x.r.param) == mince(r.param))
@@ -316,20 +321,20 @@ protected:
             }
             else if (l->cibles > 1)
             {
-                a = qui + " pilote : ";
+                a = qui + tr(" pilote : ", " drives: ");
                 bool un = false;
                 for (const Ligne& x : lignes_)
                     if (x.r.mpc == r.mpc && !vide(x.r) && meme(x.r, r) && !std::strcmp(x.r.dev, r.dev) && (r.mpc || !std::strcmp(x.r.plugin, r.plugin)))
                     { a += (un ? ", " : "") + std::string(x.r.param); un = true; }
             }
-            else a = qui + " pilote " + r.param + (r.live ? "" : ". Plugin pas chargé : réglage gardé.");
+            else a = qui + tr(" pilote ", " drives ") + r.param + (r.live ? "" : tr(". Plugin pas chargé : réglage gardé.", ". Plugin not loaded: setting kept."));
             const int p = r.mpc ? -1 : api_->value(r.id);
             if (p >= 0 && r.live) a += "  [" + std::to_string(p) + " %]";
             if (!r.mpc && !neuf(r) && *genreDe(r)) a = std::string(1, (char)std::toupper(genreDe(r)[0])) + (genreDe(r) + 1) + " " + a;
-            if (!r.mpc && !neuf(r)) a += r.autom ? "  Mode auto." : "  Mode choisi à la main.";
+            if (!r.mpc && !neuf(r)) a += r.autom ? tr("  Mode auto.", "  Auto mode.") : tr("  Mode choisi à la main.", "  Mode set by hand.");
         }
-        else if (rien) a = onglet_ == TOUS ? "Aucun learn. Touchez LEARN pour commencer." : "Rien à signaler ici.";
-        else { char p[128]; api_->project(p, sizeof p); a = p[0] ? "Projet lu : " + std::string(p) : "Aucun projet enregistré n'a été lu."; }
+        else if (rien) a = onglet_ == TOUS ? tr("Aucun learn. Touchez LEARN pour commencer.", "No learn yet. Press LEARN to start.") : tr("Rien à signaler ici.", "Nothing to report here.");
+        else { char p[128]; api_->project(p, sizeof p); a = p[0] ? tr("Projet lu : ", "Project read: ") + std::string(p) : tr("Aucun projet enregistré n'a été lu.", "No saved project has been read."); }
         texte(T_INFO1, a, force);
         texte(T_INFO2, b, force);
         push(P_LEARN, ecoute_);
@@ -377,15 +382,16 @@ protected:
         else if (v == A_TAKE && sel_)
         {
             const Ligne* l = choisie();
-            if (l && vide(l->r)) dire("Learn vide : rien à reprendre.");
-            else if (l && !l->r.dev[0]) dire("Bougez d'abord cette commande, pour savoir quel contrôleur l'envoie.");
-            else if (l && l->aussi) dire("Ce learn est déjà repris.");
-            else if (api_->take(sel_)) dire("Impossible : plugin d'Akai, volume ou mute, ou plugin pas chargé.");
+            if (l && vide(l->r)) dire(tr("Learn vide : rien à reprendre.", "Empty learn: nothing to take."));
+            else if (l && !l->r.dev[0]) dire(tr("Bougez d'abord cette commande, pour savoir quel contrôleur l'envoie.", "Move this control first, to find out which controller sends it."));
+            else if (l && l->aussi) dire(tr("Ce learn est déjà repris.", "This learn is already taken."));
+            else if (api_->take(sel_)) dire(tr("Impossible : plugin d'Akai, volume ou mute, ou plugin pas chargé.", "Not possible: Akai plugin, volume or mute, or plugin not loaded."));
         }
         else if (v == A_PREV) { page_ = std::max(0, page_ - 1); sel_ = 0; }
         else if (v == A_NEXT) { ++page_; sel_ = 0; }
-        else if (v == A_RELOAD) { api_->reload(); dire("Lecture du dernier projet enregistré…"); }
+        else if (v == A_RELOAD) { api_->reload(); dire(tr("Lecture du dernier projet enregistré…", "Reading the last saved project…")); }
         else if (v == A_REARM) { api_->rearm(); }
+        else if (v == A_LANG) { en_ = api_->lang(!en_) != 0; note_.clear(); }
     }
     void brancher(const struct ml_api* a) { api_ = a; vu_ = a->last(); ml_row m; suivi_ = a->moved(&m); }
     void tour(int g, bool force, long long t)                                // un passage : g, le toucher (NACT : aucun)
@@ -394,6 +400,7 @@ protected:
         if (r != rev_ || force)
         {
             rev_ = r;
+            en_ = api_->lang(-1) != 0;
             lire();
             const int s = geste_la_ ? geste_la_ : suivi_;
             if (s != suivi_) { suivi_ = s; suivre(); if (fenetre_) suivreFenetre(); }

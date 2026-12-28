@@ -1,12 +1,30 @@
-MIDI Learn (ABRACADABJA) 0.8 - launcher
+MIDI Learn (ABRACADABJA) 0.9.1 beta - launcher            https://github.com/benja0496-cmd/mpc-midi-learn
 
+FRANCAIS
 Le moteur demarre tout seul avec la MPC. Le launcher ne fait qu'ouvrir l'ecran, par-dessus la MPC, sans l'arreter.
+Deux raccourcis avec MPC Remap Control :
+ 1. sa fonction « MIDI Learn » (double appui sur Locate au depart) ouvre cette page ;
+ 2. ou bien le plugin MIDI Learn sur une piste libre (la 33 par exemple), et sa fonction Piste 33 > Plugin sur un bouton.
+Le MIDI Learn d'origine de la MPC : une macro de MPC Remap Control qui contient seulement MIDI Learn.
 Pour ouvrir sans craquement : le raccourci « MIDI Learn » de MPC Remap Control (double appui sur Locate). Le meme geste referme.
 Pour que ce raccourci ouvre de nouveau l'ecran d'origine : creer un fichier vide /data/mpc-addins/midi-learn/sans-raccourci
 Il faut Addin Restore (Open MPC). Si l'icone n'ouvre rien : eteignez et rallumez la MPC, puis touchez-la de nouveau.
-
+Langue : le bouton FR | EN, en bas de l'ecran.
 Couper seulement l'ecran du launcher : creer un fichier vide /data/mpc-addins/midi-learn/sans-ecran, puis redemarrer.
 Tout retirer : sh /data/mpc-addins/midi-learn/retirer.sh, puis supprimer ce dossier.
 
-L'affichage par-dessus la MPC vient de Open MPC Plugin Manager (poloq, licence MIT, voir Module/).
-Cette methode n'est pas prevue par Akai : une mise a jour de la MPC peut la casser.
+ENGLISH
+The engine starts with the MPC. The launcher only opens the page, over the MPC's screen, without stopping it.
+Two shortcuts with MPC Remap Control:
+ 1. its "MIDI Learn" function (double press Locate by default) opens this page;
+ 2. or the MIDI Learn plugin on a free track (33 for example), and its function Track 33 > Plugin on a button.
+The MPC's own MIDI Learn: a macro in MPC Remap Control with only MIDI Learn in it.
+To open it with no crackle: the "MIDI Learn" view of MPC Remap Control (double press Locate). The same gesture closes it.
+To get the MPC's own page back on that shortcut: create an empty file /data/mpc-addins/midi-learn/sans-raccourci
+Addin Restore (Open MPC) is needed. If the icon opens nothing: turn the MPC off and on, then tap it again.
+Language: the FR | EN button, at the bottom of the page.
+To turn off only the launcher's page: create an empty file /data/mpc-addins/midi-learn/sans-ecran, then restart.
+To remove everything: sh /data/mpc-addins/midi-learn/retirer.sh, then delete this folder.
+
+Showing a page over the MPC comes from Open MPC Plugin Manager (poloq, MIT licence, see Module/).
+Akai does not support this method: an MPC update can break it. / Cette methode n'est pas prevue par Akai : une mise a jour peut la casser.

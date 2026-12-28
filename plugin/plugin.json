@@ -1,7 +1,7 @@
 {
   "name": "MIDI Learn",
   "manufacturer": "ABRACADABJA",
-  "version": "0.8.0",
+  "version": "0.9.1",
   "sdk-version": "1.2",
   "format": "vst2",
   "kind": "instrument",

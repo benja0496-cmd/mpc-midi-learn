@@ -29,6 +29,15 @@ inline bool lire(const std::string& p, std::string& out)
     return ok;
 }
 
+// Sans le module, la langue vient de son fichier de reglages (voir charger() dans learn.c).
+inline int anglais()
+{
+    static int memo_l = -1;
+    std::string t;
+    if (memo_l < 0) memo_l = !lire("/data/mpc-addins/midi-learn/learns.txt", t) || t.find("\nG\ten") != std::string::npos;
+    return memo_l;
+}
+
 // Ecrit a cote puis renomme : le fichier n'est jamais a moitie ecrit, et un module deja charge n'est pas touche.
 inline bool copier(const std::string& de, const std::string& vers, mode_t mode)
 {

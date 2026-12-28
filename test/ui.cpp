@@ -46,6 +46,8 @@ int main(int c,char**v){
  {auto W=[](int r,int c){return T(T_WROW+r*NWCOL+c);}; printf("  %s | %s\n",T(T_WTITLE).c_str(),T(T_WINFO).c_str()); CK(W(0,1)=="CC 110"&&W(1,1)=="CC 111"&&W(2,1)==" "&&V(P_WB,4)==1&&V(P_WSEL,NWIN+1)==0);
  bt(131,10,2,111,90); ms(400); CK(V(P_WSEL,NWIN+1)==1); std::string av=T(T_ALLN); tap(A_WDEL+1); CK(V(P_WB+1,4)==2&&T(T_ALLN)==av); photo("9.txt"); ms(4200); CK(V(P_WB+1,4)==1); tap(A_WDEL+1); tap(A_WDEL+1); ms(200); CK(std::stoi(T(T_ALLN))==std::stoi(av)-1&&W(1,1)==" "&&W(0,1)=="CC 110"); printf("  %s | %s\n",T(T_WTITLE).c_str(),T(T_WINFO).c_str());
  tap(A_CLOSE); CK(V(P_WIN,2)==0); tap(A_TAB+1); n=0; tap(A_DUP+n); CK(V(P_WIN,2)==1&&V(P_WB,4)==3); tap(A_WDEL); CK(V(P_WB,4)==3); photo("10.txt"); printf("  %s | %s\n",T(T_WTITLE).c_str(),T(T_WINFO).c_str()); tap(A_CLOSE);}
+ // langue
+ CK(T(T_NAME+3)=="Non attribués"&&V(P_LANG,2)==0); tap(A_LANG); CK(V(P_LANG,2)==1&&T(T_NAME+3)=="Unassigned"); photo("en.txt"); tap(A_LANG); CK(V(P_LANG,2)==0);
  // reprendre
  tap(A_DEV+0); tap(A_TAB+0); bool vu=false; for(int p=0;p<6&&!vu;p++){for(int r=0;r<NROW;r++)if(L(r,4)=="S2 Decay"){tap(A_ROW+r);vu=true;break;} if(!vu)tap(A_NEXT);} CK(vu); tap(A_TAKE); ms(200);
  tap(A_TAB+1); { bool a=false,b=false; for(int p=0;p<4;p++){for(int r=0;r<NROW;r++){a|=L(r,6)=="aussi MPC";b|=L(r,6)=="repris";} if(!(a&&b))tap(A_NEXT);} CK(a&&b);} photo("7.txt");

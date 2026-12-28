@@ -14,5 +14,6 @@ for f in learn hook json affiche; do ${X}gcc -std=gnu11 $F -Wno-format-truncatio
 ${X}g++ -std=c++17 $F -Imodule -DPAGE_DAT='"/tmp/page.dat"' -c module/page.cpp -o $O/page.o
 ${X}g++ -shared -s -Wl,-z,defs -static-libstdc++ -static-libgcc -Wl,--exclude-libs,ALL -o "$D/Module/midi_learn.bin" $O/*.o -ldl -lpthread
 cp module/addin.manifest module/retirer.sh "$D/Module/"; cp LICENSE module/LICENSE-commander.txt module/LICENSE-plugin-manager.txt "$D/Module/"
+cp "$MPC_SDK/tools/fonts/OFL-TitilliumWeb.txt" "$D/Module/"
 mkdir -p "dist/Launchers/MIDI Learn"; cp -r "$D/Module" launcher/* "dist/Launchers/MIDI Learn/"
 find dist -type f | wc -l

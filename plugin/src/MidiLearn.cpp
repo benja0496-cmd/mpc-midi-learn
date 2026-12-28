@@ -37,6 +37,8 @@ public:
         std::vector<std::string> f = choix("Doublon ", NWIN); f.push_back("-");
         add(mpc::choiceParam("doublon", "Doublon", f, NWIN));
         for (int i = 0; i < NWIN; ++i) { idw_[i] = "bouton" + std::to_string(i + 1); add(mpc::choiceParam(idw_[i].c_str(), idw_[i].c_str(), {"Rien", "Supprimer", "Confirmer", "MPC"}, 0)); }
+        add(mpc::boolParam("langue", "Langue", true));
+        add(mpc::boolParam("remap", "Remap", false));              // seulement pour la page du launcher
         for (int i = 0; i < NTEXT; ++i) { idt_[i] = "texte" + std::to_string(i + 1); add(mpc::intParam(idt_[i].c_str(), idt_[i].c_str(), 0, 1000, 0)); }
         geste_.store(NACT);
         muet_.store(nowMs() + 1000);
@@ -76,7 +78,7 @@ private:
         info.name = "MIDI Learn";
         info.vendor = "ABRACADABJA";
         info.uniqueId = MPC_FOURCC('M', 'L', 'a', 'b');
-        info.version = 800;
+        info.version = 910;
         info.isInstrument = true;
         info.numInputs = 0;
         info.numOutputs = 2;
@@ -121,7 +123,7 @@ private:
                 if (F f = reinterpret_cast<F>(dlsym(RTLD_DEFAULT, "ml_api"))) { const struct ml_api* a = f(); if (a && a->version == ML_VERSION) brancher(a); }
             }
             if (t < muet_.load()) { push(P_ACTION, NACT); force = true; continue; }
-            if (!api_) { push(P_STATUT, poser::etat()); push(P_ACTION, NACT); vider(force); force = false; rafraichir(t, dessin); continue; }
+            if (!api_) { push(P_LANG, poser::anglais()); push(P_STATUT, poser::etat()); push(P_ACTION, NACT); vider(force); force = false; rafraichir(t, dessin); continue; }
             const int e = api_->state();
             push(P_STATUT, e == ML_ACTIF ? ACTIF : e == ML_SECURITE ? COUPE : SANS_MIDI);
             int g = geste_.exchange(NACT);

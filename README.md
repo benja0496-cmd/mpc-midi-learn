@@ -2,65 +2,74 @@
 
 > **This is a beta.** It works for its author but is still being tested: expect bugs and changes. Save your project first, and try it at home before a gig. [Tell me what you find](../../issues).
 
-**Every learn in one place, sorted by controller. Learn live, without reloading the project.**
+**Learn while the music plays, find your learns again each time you load the plugin, and see at a glance which controller does what.**
 
-The MPC's own MIDI Learn puts everything in one long list. This one shows which controller drives what, finds the duplicates, and lets you map a knob to a plugin parameter while the music plays.
-
-By **ABRACADABJA**. The interface is in French for now. [Version française plus bas](#en-français).
+By **ABRACADABJA**. In English and French, with a button on the page. [Version française plus bas](#en-français).
 
 ![The list of learns](images/list.png)
 
 *Pictures made on a computer with the real module.*
 
-## What it does
+## Why use it
 
-- **By controller:** one card per connected controller, plus **ALL** to see everything together.
-- **Live learn:** press LEARN, move a knob, touch a parameter in a plugin, move the next knob. No need to come back to the page.
-- **A LEARN banner** stays on top of the MPC's screen while LEARN is on, with the control you moved and its parameter.
-- **Settings follow the plugin:** they are stored per controller and per plugin, not per track. Load the plugin again and its controls come back.
-- **Duplicates:** tap "2 commandes" to see every control on the same parameter, and delete one or not.
-- **Detects the control type:** button, pot or encoder. Encoders are set to relative.
-- **Reads the MPC's own learns** from the saved project. They are marked **MPC** in red. The project file is never changed.
-- **Always running:** the engine starts with the MPC. No plugin needs to be on a track.
+- **The sound keeps playing while you learn.** No project to reload, no stop: map your controls in the middle of a jam.
+- **Your learns come back with the plugin.** They are kept per controller and per type of plugin, not per track or per project. Remove a plugin, load it again later, on another track or in another project: the learns you made for it are active again.
+- **Fast.** Press LEARN, move a knob, touch a parameter, move the next knob. No need to come back to the page: a LEARN banner stays on the MPC's screen and tells you what is linked.
+- **Clear.** One card per controller, plus **ALL** to see everything together.
+- **Duplicates in view.** Tap "2 controls" to see every control on the same parameter, and delete one or not.
+- **Detects the control type.** Button, pot or encoder; encoders are set to relative.
+- **Always running.** It starts with the MPC. No plugin needs to be on a track.
 
 | Duplicates | LEARN banner |
 | --- | --- |
 | ![Duplicates window](images/duplicates.png) | ![LEARN banner](images/banner.png) |
+
+## What it cannot do
+
+**It drives external (VST) plugins only.** For everything else, use the MPC's own MIDI Learn, which still works next to this one:
+
+- track mutes, pad mutes, volumes and the other functions of the MPC;
+- Akai's own plugins.
+
+Learns made in the MPC are read from the saved project and shown in the list, marked **MPC** in red, but they are deleted in the MPC's own page. The project file is never changed. Two copies of the same plugin share their settings: the last one shown on screen is driven.
 
 ## Requirements
 
 - An **MPC Live III** with MPC OS 3.11. The installer and the module refuse other machines.
 - **Addin Restore**, from [Open MPC](https://open-mpc.github.io), and SSH access as root.
 - Enhancements turned on in the MPC's Preferences, to see the launcher and the plugin.
+- Optional, for a shortcut on a button: [MPC Remap Control](https://github.com/benja0496-cmd/mpc-remap-control).
 
 ## Install
 
-1. Download [MIDI-Learn-0.8.0-MPC-Live-III.zip](https://github.com/benja0496-cmd/mpc-midi-learn/raw/main/download/MIDI-Learn-0.8.0-MPC-Live-III.zip) and unzip it.
+1. Download [MIDI-Learn-0.9.1-MPC-Live-III.zip](https://github.com/benja0496-cmd/mpc-midi-learn/raw/main/download/MIDI-Learn-0.9.1-MPC-Live-III.zip) and unzip it.
 2. With no music playing, send the folder to the MPC and run the installer (use your MPC's address):
 
 ```
-scp -O -r MIDI-Learn-0.8.0 root@MPC_ADDRESS:/data/
-ssh root@MPC_ADDRESS sh /data/MIDI-Learn-0.8.0/installer.sh
+scp -O -r MIDI-Learn-0.9.1 root@MPC_ADDRESS:/data/
+ssh root@MPC_ADDRESS sh /data/MIDI-Learn-0.9.1/installer.sh
 ```
 
 3. Save your project, then turn the MPC off and on again.
 
+To update, do the same: your learns are kept.
+
 ## Open the page
 
-- The **MIDI Learn** icon in MENU. It can make a slight crackle when a launcher starts while music plays.
-- Or the "MIDI Learn" view of [MPC Remap Control](https://github.com/benja0496-cmd/mpc-remap-control), by default a **double press on Locate**. It opens this page instead of the MPC's own, with no crackle. The same gesture closes it.
+**Without anything else:** tap the **MIDI Learn** icon in MENU. It can make a slight crackle if music is playing, because the MPC starts a launcher.
 
-## Limits
+**With a button of the MPC:** there are two ways. Both need [MPC Remap Control](https://github.com/benja0496-cmd/mpc-remap-control).
 
-- Works with external (VST) plugins. Akai's own plugins, track mutes and volumes are listed but not driven.
-- The MPC's own learns can be seen here, but are deleted in the MPC's MIDI Learn page.
-- Two copies of the same plugin share their settings: the last one shown on screen is driven.
+1. **The page over the screen (the simplest).** Give the function **MIDI Learn** to a button. On the Live III it is already there: **double press Locate**. The page opens over the MPC with no crackle, and the same gesture closes it.
+2. **The plugin on a track.** Load the **MIDI Learn** plugin on a track you do not use, for example track 33. In MPC Remap Control, give **Track 33 > Plugin** to a button.
+
+**And the MPC's own MIDI Learn?** The MIDI Learn function of MPC Remap Control now opens this page. To get the original on a button, make a **macro** in MPC Remap Control with only **MIDI Learn** in it, and give that macro to the button.
 
 ## Status
 
-**Beta.** Used by its author on one MPC Live III with MPC OS 3.11: the learn, the launcher, the Locate shortcut and the banner were tried up to version 0.7. Version 0.8 adds the red MPC mark and has passed the simulations. Reports are welcome: open an [issue](../../issues).
+Used by its author on one MPC Live III with MPC OS 3.11, up to version 0.9. Version 0.9.1 only shows the Locate shortcut when MPC Remap Control is there; it has passed the simulations. Reports are welcome: open an [issue](../../issues).
 
-**Use it at your own risk.** It loads a library into the MPC program and draws over its screen, which Akai does not support: an MPC OS update can break it. After three failed starts in a row, the module switches itself off. It is not made or supported by Akai / inMusic. Save your project first.
+**Use it at your own risk.** It loads a library into the MPC program and draws over its screen, which Akai does not support: an MPC OS update can break it. After three failed starts in a row, the module switches itself off. It is not made or supported by Akai / inMusic.
 
 ## Uninstall
 
@@ -88,23 +97,44 @@ MIT licence, see [LICENSE](LICENSE) and [licenses](licenses).
 
 > **Version bêta.** Elle marche chez son auteur, mais elle est encore en test : attendez-vous à des bugs et à des changements. Enregistrez d'abord votre projet, et essayez-la chez vous avant une soirée. [Dites-moi ce que vous trouvez](../../issues).
 
-**Tous vos learns au même endroit, rangés par contrôleur. On apprend en direct, sans recharger le projet.**
+**Faites vos learns pendant que la musique joue, retrouvez-les à chaque chargement du plugin, et voyez d'un coup d'œil quel contrôleur fait quoi.**
 
-- **Par contrôleur :** une carte par contrôleur branché, et **ALL** pour tout voir ensemble.
-- **Learn en direct :** LEARN, bougez un bouton, touchez un paramètre dans un plugin, puis passez au bouton suivant sans revenir à la page.
-- **Bandeau LEARN :** il reste en haut de l'écran tant que LEARN est actif, avec la commande bougée et son paramètre.
-- **Les réglages suivent le plugin :** ils sont gardés par contrôleur et par plugin, pas par piste.
-- **Doublons :** touchez « 2 commandes » pour voir toutes les commandes du même paramètre, et en supprimer une ou non.
-- **Type de commande reconnu :** bouton, potentiomètre ou encodeur (en relatif).
-- **Learns d'origine de la MPC :** lus dans le projet enregistré et marqués **MPC** en rouge. Le projet n'est jamais modifié.
-- **Toujours actif :** le moteur démarre avec la MPC, sans plugin sur une piste.
+### Les avantages
 
-**Il faut** une MPC Live III en MPC OS 3.11, Addin Restore (Open MPC), l'accès SSH en root et les Enhancements activés.
+- **Le son ne coupe pas pendant un learn.** Pas de projet à recharger, pas d'arrêt : vous assignez vos commandes en plein jam.
+- **Vos learns reviennent avec le plugin.** Ils sont gardés par contrôleur et par type de plugin, pas par piste ni par projet. Supprimez un plugin, rechargez-le plus tard, sur une autre piste ou dans un autre projet : les learns déjà faits pour lui sont de nouveau actifs.
+- **Rapide.** LEARN, bougez un bouton, touchez un paramètre, passez au bouton suivant, sans revenir à la page. Un bandeau LEARN reste à l'écran et dit ce qui est relié.
+- **Clair.** Une carte par contrôleur, et **ALL** pour tout voir ensemble.
+- **Les doublons se voient.** Touchez « 2 commandes » pour voir toutes les commandes du même paramètre, et en supprimer une ou non.
+- **Type de commande reconnu.** Bouton, potentiomètre ou encodeur (en relatif).
+- **Toujours actif.** Il démarre avec la MPC, sans plugin sur une piste.
 
-**Installation :** téléchargez [le zip](https://github.com/benja0496-cmd/mpc-midi-learn/raw/main/download/MIDI-Learn-0.8.0-MPC-Live-III.zip), décompressez-le, puis, sans musique en cours, lancez les deux commandes de la partie [Install](#install). Enregistrez votre projet, éteignez et rallumez la MPC.
+### Les limites
 
-**Ouvrir la page :** l'icône **MIDI Learn** dans MENU, ou la vue « MIDI Learn » de MPC Remap Control (double appui sur Locate au départ), qui évite le léger craquement de l'icône.
+**Il pilote seulement les plugins externes (VST).** Pour le reste, passez par le MIDI Learn normal de la MPC, qui continue de marcher à côté :
 
-**Limites :** seuls les plugins externes (VST) sont pilotés. Les plugins d'Akai, les mutes et les volumes sont affichés mais pas pilotés. Les learns d'origine se suppriment dans la page MIDI Learn de la MPC.
+- les mutes de pistes et de pads, les volumes et les autres fonctions de la MPC ;
+- les plugins d'Akai.
 
-**À vos risques.** Le module se charge dans le programme de la MPC et dessine par-dessus son écran, ce qu'Akai ne prévoit pas : une mise à jour peut le casser. Enregistrez d'abord votre projet.
+Les learns faits dans la MPC sont lus dans le projet enregistré et affichés dans la liste, marqués **MPC** en rouge, mais ils se suppriment dans la page de la MPC. Le projet n'est jamais modifié. Deux exemplaires du même plugin partagent leurs réglages : le dernier affiché à l'écran est piloté.
+
+### Installation
+
+Il faut une **MPC Live III** en MPC OS 3.11, **Addin Restore** (Open MPC), l'accès SSH en root et les Enhancements activés.
+
+Téléchargez [le zip](https://github.com/benja0496-cmd/mpc-midi-learn/raw/main/download/MIDI-Learn-0.9.1-MPC-Live-III.zip), décompressez-le, puis, sans musique en cours, lancez les deux commandes de la partie [Install](#install). Enregistrez votre projet, éteignez et rallumez la MPC. Pour une mise à jour, faites pareil : vos learns sont gardés.
+
+### Ouvrir la page
+
+**Sans rien d'autre :** touchez l'icône **MIDI Learn** dans MENU. Elle peut faire un léger craquement si la musique joue, car la MPC démarre un launcher.
+
+**Avec un bouton de la MPC :** il y a deux façons. Les deux demandent [MPC Remap Control](https://github.com/benja0496-cmd/mpc-remap-control).
+
+1. **La page par-dessus l'écran (le plus simple).** Donnez la fonction **MIDI Learn** à un bouton. Sur la Live III, elle y est déjà : **double appui sur Locate**. La page s'ouvre sans craquement, et le même geste la referme.
+2. **Le plugin sur une piste.** Chargez le plugin **MIDI Learn** sur une piste que vous n'utilisez pas, par exemple la 33. Dans MPC Remap Control, donnez **Piste 33 > Plugin** à un bouton.
+
+**Et le vrai MIDI Learn de la MPC ?** La fonction MIDI Learn de MPC Remap Control ouvre maintenant cette page. Pour garder l'original sur un bouton, faites une **macro** dans MPC Remap Control qui contient seulement **MIDI Learn**, et donnez cette macro au bouton.
+
+### À vos risques
+
+Le module se charge dans le programme de la MPC et dessine par-dessus son écran, ce qu'Akai ne prévoit pas : une mise à jour peut le casser.

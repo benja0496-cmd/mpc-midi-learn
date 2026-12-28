@@ -5,6 +5,7 @@
 #include "affiche.h"
 #include "hook.h"
 #include <dlfcn.h>
+#include <link.h>
 #include <errno.h>
 #include <poll.h>
 #include <signal.h>
@@ -568,6 +569,8 @@ EXPORT long snd_rawmidi_read(void *h, void *buf, size_t size)
 // MPC Remap Control (ABRACADABJA) demande ses fonctions a son script par des CC, canal 16 : 112 annonce une macro de n etapes, 111 le haut
 // d'un grand numero, 110 la fonction. La fonction 21, « Vue MIDI Learn » (double appui sur Locate au depart), ouvre notre page a la place
 // de celle de la MPC, et la MPC ne change pas d'ecran. Une etape de macro passe telle quelle. Un fichier « sans-raccourci » coupe ceci.
+static int est_remap(struct dl_phdr_info *i, size_t n, void *u) { (void)n; (void)u; return i->dlpi_name && strstr(i->dlpi_name, "boutons_pistes") != NULL; }
+int affiche_remap(void) { return !learn_sans_raccourci() && dl_iterate_phdr(est_remap, NULL); }
 struct ev_seq { unsigned char type, flags, tag, queue; unsigned t[2]; unsigned char adr[4]; unsigned char canal, vide[3]; unsigned param; int value; };
 enum { VUE_MIDI_LEARN = 21 };
 EXPORT int snd_seq_event_output_direct(void *seq, void *ev)
