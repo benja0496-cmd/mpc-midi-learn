@@ -12,7 +12,7 @@ By **ABRACADABJA**. In English and French, with a button on the page. [Version f
 
 ## Why use it
 
-- **The sound keeps playing while you learn.** No project to reload, no stop: map your controls in the middle of a jam.
+- **The sound does not cut out while you learn.** Map your controls in the middle of a jam.
 - **Your learns come back with the plugin.** They are kept per controller and per type of plugin, not per track or per project. Remove a plugin, load it again later, on another track or in another project: the learns you made for it are active again.
 - **Fast.** Press LEARN, move a knob, touch a parameter, move the next knob. No need to come back to the page: a LEARN banner stays on the MPC's screen and tells you what is linked.
 - **Clear.** One card per controller, plus **ALL** to see everything together.
@@ -56,12 +56,12 @@ To update, do the same: your learns are kept.
 
 ## Open the page
 
-**Without anything else:** tap the **MIDI Learn** icon in MENU. It can make a slight crackle if music is playing, because the MPC starts a launcher.
+**With the launcher:** tap the **MIDI Learn** icon in MENU. If music is playing, you may hear a slight crackle when it opens, because the MPC starts a launcher.
 
-**With a button of the MPC:** there are two ways. Both need [MPC Remap Control](https://github.com/benja0496-cmd/mpc-remap-control).
+**To avoid this crackle, open it with a button of the MPC.** There are two ways, both with [MPC Remap Control](https://github.com/benja0496-cmd/mpc-remap-control):
 
-1. **The page over the screen (the simplest).** Give the function **MIDI Learn** to a button. On the Live III it is already there: **double press Locate**. The page opens over the MPC with no crackle, and the same gesture closes it.
-2. **The plugin on a track.** Load the **MIDI Learn** plugin on a track you do not use, for example track 33. In MPC Remap Control, give **Track 33 > Plugin** to a button.
+1. **Locate opens the page (the simplest).** Put the function **MIDI Learn** on **Locate**. On the Live III it is already there by default, on the **double press**. The page opens directly, with no crackle, and the same gesture closes it.
+2. **The plugin on a track.** Load the **MIDI Learn** plugin on a track you do not use, for example track 33. In MPC Remap Control, give **Track 33 > Plugin** to a button: it takes you straight to it.
 
 **And the MPC's own MIDI Learn?** The MIDI Learn function of MPC Remap Control now opens this page. To get the original on a button, make a **macro** in MPC Remap Control with only **MIDI Learn** in it, and give that macro to the button.
 
@@ -101,7 +101,7 @@ MIT licence, see [LICENSE](LICENSE) and [licenses](licenses).
 
 ### Les avantages
 
-- **Le son ne coupe pas pendant un learn.** Pas de projet à recharger, pas d'arrêt : vous assignez vos commandes en plein jam.
+- **Le son ne coupe pas pendant un learn.** Vous assignez vos commandes en plein jam.
 - **Vos learns reviennent avec le plugin.** Ils sont gardés par contrôleur et par type de plugin, pas par piste ni par projet. Supprimez un plugin, rechargez-le plus tard, sur une autre piste ou dans un autre projet : les learns déjà faits pour lui sont de nouveau actifs.
 - **Rapide.** LEARN, bougez un bouton, touchez un paramètre, passez au bouton suivant, sans revenir à la page. Un bandeau LEARN reste à l'écran et dit ce qui est relié.
 - **Clair.** Une carte par contrôleur, et **ALL** pour tout voir ensemble.
@@ -126,12 +126,12 @@ Téléchargez [le zip](https://github.com/benja0496-cmd/mpc-midi-learn/raw/main/
 
 ### Ouvrir la page
 
-**Sans rien d'autre :** touchez l'icône **MIDI Learn** dans MENU. Elle peut faire un léger craquement si la musique joue, car la MPC démarre un launcher.
+**Avec le launcher :** touchez l'icône **MIDI Learn** dans MENU. Si la musique joue, on peut entendre un léger craquement à l'ouverture, car la MPC démarre un launcher.
 
-**Avec un bouton de la MPC :** il y a deux façons. Les deux demandent [MPC Remap Control](https://github.com/benja0496-cmd/mpc-remap-control).
+**Pour éviter ce craquement, ouvrez-la avec un bouton de la MPC.** Il y a deux façons, toutes les deux avec [MPC Remap Control](https://github.com/benja0496-cmd/mpc-remap-control) :
 
-1. **La page par-dessus l'écran (le plus simple).** Donnez la fonction **MIDI Learn** à un bouton. Sur la Live III, elle y est déjà : **double appui sur Locate**. La page s'ouvre sans craquement, et le même geste la referme.
-2. **Le plugin sur une piste.** Chargez le plugin **MIDI Learn** sur une piste que vous n'utilisez pas, par exemple la 33. Dans MPC Remap Control, donnez **Piste 33 > Plugin** à un bouton.
+1. **Locate ouvre la page (le plus simple).** Mettez la fonction **MIDI Learn** sur **Locate**. Sur la Live III, elle y est déjà au départ, sur le **double appui**. La page s'ouvre directement, sans craquement, et le même geste la referme.
+2. **Le plugin sur une piste.** Chargez le plugin **MIDI Learn** sur une piste que vous n'utilisez pas, par exemple la 33. Dans MPC Remap Control, donnez **Piste 33 > Plugin** à un bouton : il vous y amène directement.
 
 **Et le vrai MIDI Learn de la MPC ?** La fonction MIDI Learn de MPC Remap Control ouvre maintenant cette page. Pour garder l'original sur un bouton, faites une **macro** dans MPC Remap Control qui contient seulement **MIDI Learn**, et donnez cette macro au bouton.
 
