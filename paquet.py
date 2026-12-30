@@ -27,11 +27,11 @@ def go(d,ox,oy,cs):
             else: go(defs[t],x,y,k)
         break
 # le haut et le bas, propres au launcher
-EN={'Ouvrir ou fermer : double appui sur Locate': 'Open or close: double press Locate', 'Retour à la MPC': 'Back to the MPC', 'LEARN, puis bougez': 'LEARN, then move', 'une commande du contrôleur': 'a control on your controller', 'Retour à la MPC, puis touchez': 'Back to the MPC, then touch', 'le réglage dans votre plugin': 'the setting in your plugin', 'Commande suivante :': 'Next control:', 'inutile de revenir ici': 'no need to come back here'}
+EN={'Double appui sur Locate': 'Double press Locate', 'Retour à la MPC': 'Back to the MPC', 'LEARN, puis bougez': 'LEARN, then move', 'une commande du contrôleur': 'a control on your controller', 'Retour à la MPC, puis touchez': 'Back to the MPC, then touch', 'le réglage dans votre plugin': 'the setting in your plugin', 'Commande suivante :': 'Next control:', 'inutile de revenir ici': 'no need to come back here'}
 for LG in (0,1):
     X=lambda t: EN[t] if LG else t
     a=Image.new("RGB",(1280,HAUT),PAN); d=ImageDraw.Draw(a); d.text((24,36),"MIDI LEARN",font=FT("Bold",32),fill=YEL,anchor="lm"); d.text((220,38),"ABRACADABJA",font=FT("Regular",22),fill=MUT,anchor="lm")
-    q=Image.new("RGB",(620,HAUT),PAN); ImageDraw.Draw(q).text((620,38),X("Ouvrir ou fermer : double appui sur Locate"),font=FT("Regular",22),fill=MUT,anchor="rm")
+    q=Image.new("RGB",(620,HAUT),PAN); ImageDraw.Draw(q).text((620,38),X("Double appui sur Locate"),font=FT("Regular",22),fill=MUT,anchor="rm")
     S=4; b=Image.new("RGBA",(236*S,56*S)); ImageDraw.Draw(b).rounded_rectangle((0,0,236*S-1,56*S-1),10*S,fill=TXT); b=b.resize((236,56),Image.LANCZOS); ImageDraw.Draw(b).text((118,28),X("Retour à la MPC"),font=FT("SemiBold",27),fill=DARK,anchor="mm"); a.paste(b,(1024,8),b)
     E.append((0,0,0,1280,HAUT,[(I["P_LANG"],LG,LG,2)],0,0,0,im("haut%d"%LG,a),-1)); E.append((0,380,0,620,HAUT,[(I["P_LANG"],LG,LG,2),(I["P_REMAP"],1,1,2)],0,0,0,im("locate%d"%LG,q),-1))
     p=Image.new("RGB",(1280,100),PAN); d=ImageDraw.Draw(p)
@@ -40,6 +40,11 @@ for LG in (0,1):
         for y,s in ((34,t),(64,u)): d.text((x+58,y),X(s),font=FT("SemiBold",23),fill=TXT,anchor="lm")
     E.append((0,0,HAUT+628,1280,100,[(I["P_LANG"],LG,LG,2)],0,0,0,im("bas%d"%LG,p),-1))
 go(T["tabs"][0]["componentDefinition"],0,HAUT,[])
+for k,(co,fo) in enumerate(((MUT,CARD),(DARK,YEL))):      # WEB : allume ou eteint la page pour le PC, avec son adresse
+    w=Image.new("RGBA",(290*4,44*4)); ImageDraw.Draw(w).rounded_rectangle((0,0,290*4-1,44*4-1),40,fill=CARD); ImageDraw.Draw(w).rounded_rectangle((0,0,74*4,44*4-1),40,fill=fo); w=w.resize((290,44),Image.LANCZOS)
+    ImageDraw.Draw(w).text((37,22),"WEB",font=FT("Bold",22),fill=co if k else TXT,anchor="mm"); E.append((0,378,14,290,44,[(I["P_WEB"],k,k,2)],0,0,0,im("web%d"%k,w),-1))
+E.append((1,464,14,198,44,[],0,PO.setdefault(("SemiBold",21),len(PO)),0xf2f3f4,I["T_WEB"],-1))
+E.append((2,374,0,300,HAUT,[],0,0,0,101,-1))
 E.append((2,1010,0,270,HAUT,[],0,0,0,100,-1))
 E.append((3,0,0,104,40,[],2,PO.setdefault(("Bold",26),len(PO)),0x101214,0,-1)); E.append((3,118,0,350,40,[],0,PO.setdefault(("SemiBold",23),len(PO)),0xf2f3f4,0,-1))
 B=bytearray(28)

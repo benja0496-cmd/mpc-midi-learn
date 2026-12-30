@@ -18,6 +18,7 @@ By **ABRACADABJA**. In English and French, with a button on the page. [Version f
 - **Clear.** One card per controller, plus **ALL** to see everything together.
 - **Duplicates in view.** Tap "2 controls" to see every control on the same parameter, and delete one or not.
 - **Detects the control type.** Button, pot or encoder; encoders are set to relative.
+- **A web page for your computer.** Keep the list open on the PC while you learn, and leave the MPC's screen to your plugins. See [below](#web-page-for-the-computer).
 - **Always running.** It starts with the MPC. No plugin needs to be on a track.
 
 | Duplicates | LEARN banner |
@@ -42,12 +43,12 @@ Learns made in the MPC are read from the saved project and shown in the list, ma
 
 ## Install
 
-1. Download [MIDI-Learn-0.9.1-MPC-Live-III.zip](https://github.com/benja0496-cmd/mpc-midi-learn/raw/main/download/MIDI-Learn-0.9.1-MPC-Live-III.zip) and unzip it.
+1. Download [MIDI-Learn-0.10.1-MPC-Live-III.zip](https://github.com/benja0496-cmd/mpc-midi-learn/raw/main/download/MIDI-Learn-0.10.1-MPC-Live-III.zip) and unzip it.
 2. With no music playing, send the folder to the MPC and run the installer (use your MPC's address):
 
 ```
-scp -O -r MIDI-Learn-0.9.1 root@MPC_ADDRESS:/data/
-ssh root@MPC_ADDRESS sh /data/MIDI-Learn-0.9.1/installer.sh
+scp -O -r MIDI-Learn-0.10.1 root@MPC_ADDRESS:/data/
+ssh root@MPC_ADDRESS sh /data/MIDI-Learn-0.10.1/installer.sh
 ```
 
 3. Save your project, then turn the MPC off and on again.
@@ -65,9 +66,21 @@ To update, do the same: your learns are kept.
 
 **And the MPC's own MIDI Learn?** The MIDI Learn function of MPC Remap Control now opens this page. To get the original on a button, make a **macro** in MPC Remap Control with only **MIDI Learn** in it, and give that macro to the button.
 
+## Web page for the computer
+
+![The web page](images/web.png)
+
+It is off by default. To turn it on, open MIDI Learn on the MPC and tap **WEB** at the top: the address appears next to it, for example `192.168.1.20:8377`. Type it in the browser of a computer, tablet or phone on the same network.
+
+You see the whole list with a search, start LEARN with the button or the **L** key, see the duplicates, delete a learn or change its mode. You still move the control and touch the parameter on the MPC.
+
+**There is no password:** while it is on, anyone on your network can open it. Turn it off with the same **WEB** button before a gig. Your choice is kept after a restart.
+
+If the address does not open, run `ssh -L 8377:localhost:8377 root@MPC_ADDRESS`, keep that window open and go to `http://localhost:8377`.
+
 ## Status
 
-Used by its author on one MPC Live III with MPC OS 3.11, up to version 0.9. Version 0.9.1 only shows the Locate shortcut when MPC Remap Control is there; it has passed the simulations. Reports are welcome: open an [issue](../../issues).
+Used by its author on one MPC Live III with MPC OS 3.11, up to version 0.9. Version 0.10 adds the web page, tested in a browser with a simulated MPC. Version 0.10.1 corrects the controller shown for the MPC's own learns: the last one you move is right. Reports are welcome: open an [issue](../../issues).
 
 **Use it at your own risk.** It loads a library into the MPC program and draws over its screen, which Akai does not support: an MPC OS update can break it. After three failed starts in a row, the module switches itself off. It is not made or supported by Akai / inMusic.
 
@@ -107,6 +120,7 @@ MIT licence, see [LICENSE](LICENSE) and [licenses](licenses).
 - **Clair.** Une carte par contrôleur, et **ALL** pour tout voir ensemble.
 - **Les doublons se voient.** Touchez « 2 commandes » pour voir toutes les commandes du même paramètre, et en supprimer une ou non.
 - **Type de commande reconnu.** Bouton, potentiomètre ou encodeur (en relatif).
+- **Une page web pour le PC.** Gardez la liste ouverte sur le PC pendant vos learns : l'écran de la MPC reste libre pour vos plugins.
 - **Toujours actif.** Il démarre avec la MPC, sans plugin sur une piste.
 
 ### Les limites
@@ -122,7 +136,7 @@ Les learns faits dans la MPC sont lus dans le projet enregistré et affichés da
 
 Il faut une **MPC Live III** en MPC OS 3.11, **Addin Restore** (Open MPC), l'accès SSH en root et les Enhancements activés.
 
-Téléchargez [le zip](https://github.com/benja0496-cmd/mpc-midi-learn/raw/main/download/MIDI-Learn-0.9.1-MPC-Live-III.zip), décompressez-le, puis, sans musique en cours, lancez les deux commandes de la partie [Install](#install). Enregistrez votre projet, éteignez et rallumez la MPC. Pour une mise à jour, faites pareil : vos learns sont gardés.
+Téléchargez [le zip](https://github.com/benja0496-cmd/mpc-midi-learn/raw/main/download/MIDI-Learn-0.10.1-MPC-Live-III.zip), décompressez-le, puis, sans musique en cours, lancez les deux commandes de la partie [Install](#install). Enregistrez votre projet, éteignez et rallumez la MPC. Pour une mise à jour, faites pareil : vos learns sont gardés.
 
 ### Ouvrir la page
 
@@ -134,6 +148,16 @@ Téléchargez [le zip](https://github.com/benja0496-cmd/mpc-midi-learn/raw/main/
 2. **Le plugin sur une piste.** Chargez le plugin **MIDI Learn** sur une piste que vous n'utilisez pas, par exemple la 33. Dans MPC Remap Control, donnez **Piste 33 > Plugin** à un bouton : il vous y amène directement.
 
 **Et le vrai MIDI Learn de la MPC ?** La fonction MIDI Learn de MPC Remap Control ouvre maintenant cette page. Pour garder l'original sur un bouton, faites une **macro** dans MPC Remap Control qui contient seulement **MIDI Learn**, et donnez cette macro au bouton.
+
+### La page web pour le PC
+
+Elle est éteinte au départ. Pour l'allumer, ouvrez MIDI Learn sur la MPC et touchez **WEB** en haut : l'adresse s'affiche à côté, par exemple `192.168.1.20:8377`. Tapez-la dans le navigateur d'un PC, d'une tablette ou d'un téléphone sur le même réseau.
+
+Vous y voyez toute la liste avec une recherche, vous lancez LEARN avec le bouton ou la touche **L**, vous voyez les doublons, vous supprimez un learn ou changez son mode. La commande se bouge et le paramètre se touche toujours sur la MPC.
+
+**Il n'y a pas de mot de passe :** quand elle est allumée, toute personne sur votre réseau peut l'ouvrir. Éteignez-la avec le même bouton **WEB** avant une soirée. Votre choix est gardé après un redémarrage.
+
+Si l'adresse ne s'ouvre pas, lancez `ssh -L 8377:localhost:8377 root@ADRESSE_MPC`, laissez cette fenêtre ouverte et allez sur `http://localhost:8377`.
 
 ### À vos risques
 

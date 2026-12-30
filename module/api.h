@@ -6,6 +6,7 @@
 extern "C" {
 #endif
 #define ML_VERSION 4
+#define ML_TEXTE "0.10.1"
 enum { ML_NOTE = 1, ML_CC = 2, ML_BEND = 3 };
 enum { ML_DIRECT, ML_INVERSE, ML_BASCULE, ML_RELATIF, ML_NMODES };
 enum { MK_INCONNU, MK_BOUTON, MK_POT, MK_ENC2, MK_ENCS, MK_ENC64, MK_N };   /* encodeurs : 1/127, 1/65, 65/63 */

@@ -38,7 +38,8 @@ public:
         add(mpc::choiceParam("doublon", "Doublon", f, NWIN));
         for (int i = 0; i < NWIN; ++i) { idw_[i] = "bouton" + std::to_string(i + 1); add(mpc::choiceParam(idw_[i].c_str(), idw_[i].c_str(), {"Rien", "Supprimer", "Confirmer", "MPC"}, 0)); }
         add(mpc::boolParam("langue", "Langue", true));
-        add(mpc::boolParam("remap", "Remap", false));              // seulement pour la page du launcher
+        add(mpc::boolParam("remap", "Remap", false));
+        add(mpc::boolParam("web", "Web", false));              // seulement pour la page du launcher
         for (int i = 0; i < NTEXT; ++i) { idt_[i] = "texte" + std::to_string(i + 1); add(mpc::intParam(idt_[i].c_str(), idt_[i].c_str(), 0, 1000, 0)); }
         geste_.store(NACT);
         muet_.store(nowMs() + 1000);
@@ -78,7 +79,7 @@ private:
         info.name = "MIDI Learn";
         info.vendor = "ABRACADABJA";
         info.uniqueId = MPC_FOURCC('M', 'L', 'a', 'b');
-        info.version = 910;
+        info.version = 1000;
         info.isInstrument = true;
         info.numInputs = 0;
         info.numOutputs = 2;

@@ -10,7 +10,7 @@ python3 skin.py
 python3 paquet.py "$P/skins" /tmp/page.dat
 rm -rf dist; D="dist/portable/$OUT"; mkdir -p "$D"; cp -r "$P/build/$OUT/." "$D/"; mkdir "$D/Module"
 X=aarch64-linux-gnu-; F="-O2 -Wall -Wextra -Werror -fPIC -fvisibility=hidden"; O=$(mktemp -d)
-for f in learn hook json affiche; do ${X}gcc -std=gnu11 $F -Wno-format-truncation -c module/$f.c -o $O/$f.o; done
+for f in learn hook json affiche web; do ${X}gcc -std=gnu11 $F -Wno-format-truncation -DWEB_PAGE='"web/index.html"' -c module/$f.c -o $O/$f.o; done
 ${X}g++ -std=c++17 $F -Imodule -DPAGE_DAT='"/tmp/page.dat"' -c module/page.cpp -o $O/page.o
 ${X}g++ -shared -s -Wl,-z,defs -static-libstdc++ -static-libgcc -Wl,--exclude-libs,ALL -o "$D/Module/midi_learn.bin" $O/*.o -ldl -lpthread
 cp module/addin.manifest module/retirer.sh "$D/Module/"; cp LICENSE module/LICENSE-commander.txt module/LICENSE-plugin-manager.txt "$D/Module/"

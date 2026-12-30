@@ -18,6 +18,7 @@ int page_tour(uint32_t *px);                                // 1 : px a change
 int page_toucher(int bas, int avant, int x, int y);         // 1 : fermer
 void page_roue(int pas);
 void page_fermer(void);
+void learn_web(int on);                                     // learn.c : allume ou eteint la page web, et le retient
 int learn_ecoute(void);                                     // learn.c : 1 si LEARN est actif
 int page_bandeau(uint32_t *px, int tout);                   // dessine le bandeau LEARN dans le coin de px ; 1 : il a change
 #ifdef __cplusplus

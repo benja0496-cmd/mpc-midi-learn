@@ -6,6 +6,7 @@
 #include "api.h"
 #include "hook.h"
 #include "affiche.h"
+#include "web.h"
 #include "json.h"
 #include <ctype.h>
 #include <dlfcn.h>
@@ -126,13 +127,14 @@ static int mode_auto(const struct map *m)
 }
 
 // ---- fichier des reglages : une ligne par learn, colonnes separees par des tabulations ----
+static atomic_int web;                                        // page web pour le PC : eteinte au depart
 static atomic_int langue = 1;                                 // anglais, sauf pour des reglages d'avant la 0.9
 static void sauver(void)
 {
     char p[460], q[460]; snprintf(p, sizeof p, "%s/learns.txt", dir); snprintf(q, sizeof q, "%s.new", p);
     FILE *f = fopen(q, "we"); if (!f) { logf_("ERREUR ecriture %s", q); return; }
     pthread_mutex_lock(&mtx);
-    fprintf(f, "midi-learn\t1\nG\t%s\n", atomic_load(&langue) ? "en" : "fr");
+    fprintf(f, "midi-learn\t1\nG\t%s\nW\t%d\n", atomic_load(&langue) ? "en" : "fr", atomic_load(&web));
     for (int i = 0; i < nmap; i++) { struct map *m = &maps[i];
         fprintf(f, "L\t%d\t%d\t%d\t%d\t%08x\t%d\t%s\t%s\t%s\t%d\n", m->type, m->ch, m->num, m->mode, m->uid, m->idx, m->dev, m->plugin, m->param, m->autom); }
     for (int i = 0; i < nctl; i++) if (ctls[i].genre) fprintf(f, "K\t%d\t%d\t%d\t%d\t%d\t%s\n", ctls[i].type, ctls[i].ch, ctls[i].num, ctls[i].genre, ctls[i].tape, ctls[i].dev);
@@ -155,6 +157,7 @@ static void charger(void)
     while (fgets(l, sizeof l, f)) {
         int n = champs(l, c, 12);
         if (n == 2 && !strcmp(c[0], "G")) atomic_store(&langue, !strcmp(c[1], "en"));
+        if (n == 2 && !strcmp(c[0], "W")) atomic_store(&web, atoi(c[1]) != 0);
         if ((n == 10 || n == 11) && !strcmp(c[0], "L") && nmap < MAXMAP) {
             struct map m = { .id = next_id++, .type = (uint8_t)atoi(c[1]), .ch = (uint8_t)atoi(c[2]), .num = (uint8_t)atoi(c[3]), .mode = (uint8_t)atoi(c[4]), .pct = -1 };
             m.uid = (uint32_t)strtoul(c[5], NULL, 16); m.idx = atoi(c[6]);
@@ -470,10 +473,12 @@ static void traiter(const struct msg *e)
 {
     pthread_mutex_lock(&mtx);
     suivre(e);
-    for (int i = 0; i < nmpc; i++)                            // learn de la MPC : on sait maintenant quel controleur l'envoie
-        if (!mpcs[i].dev[0] && mpcs[i].type == e->type && mpcs[i].ch == e->ch && mpcs[i].num == e->num) {
+    const int geste_ici = est_geste(e);
+    for (int i = 0; i < nmpc; i++)                            // learn de la MPC : on sait maintenant quel controleur l'envoie ; le dernier qu'on bouge a raison
+        if (mpcs[i].type == e->type && mpcs[i].ch == e->ch && mpcs[i].num == e->num && (!mpcs[i].dev[0] || (geste_ici && strcmp(mpcs[i].dev, e->dev)))) {
             memcpy(mpcs[i].dev, e->dev, 48);
-            if (!att_de(e->type, e->ch, e->num)[0] && natt < MAXATT) { struct att a = { e->type, e->ch, e->num, "" }; memcpy(a.dev, e->dev, 48); atts[natt++] = a; }
+            int k = 0; while (k < natt && !(atts[k].type == e->type && atts[k].ch == e->ch && atts[k].num == e->num)) k++;
+            if (k < MAXATT) { struct att a = { e->type, e->ch, e->num, "" }; memcpy(a.dev, e->dev, 48); atts[k] = a; if (k == natt) natt++; }
             atomic_store(&dirty, 1); atomic_fetch_add(&rev, 1);
         }
     for (int i = 0; i < nmap; i++) {
@@ -661,6 +666,7 @@ static const struct ml_api API = { ML_VERSION, a_state, a_rev, a_rows, a_devs, a
 EXPORT const struct ml_api *ml_api(void) { return atomic_load(&etat) ? &API : NULL; }
 
 void learn_journal(const char *t) { logf_("%s", t); }
+void learn_web(int on) { atomic_store(&web, on != 0); atomic_store(&dirty, 1); web_regler(on); }
 int learn_ecoute(void) { return atomic_load(&learning); }
 int learn_sans_raccourci(void) { char p[460]; garde("sans-raccourci", p, sizeof p); return !access(p, F_OK); }
 __attribute__((constructor)) static void debut(void)
@@ -676,7 +682,7 @@ __attribute__((constructor)) static void debut(void)
     if (f) { if (fscanf(f, "%d", &n) != 1) n = 0; fclose(f); }
     if (n >= 3) { atomic_store(&etat, ML_SECURITE); logf_("SECURITE : module coupe"); return; }
     if ((f = fopen(p, "we"))) { fprintf(f, "%d\n", n + 1); fclose(f); }
-    charger(); logf_("depart 0.9.1 : %d learns", nmap);
+    charger(); logf_("depart " ML_TEXTE " : %d learns", nmap);
     pthread_attr_t a; pthread_attr_init(&a); pthread_attr_setdetachstate(&a, PTHREAD_CREATE_DETACHED); pthread_attr_setinheritsched(&a, PTHREAD_EXPLICIT_SCHED);
     pthread_attr_setschedpolicy(&a, SCHED_OTHER); struct sched_param sp = { 0 }; pthread_attr_setschedparam(&a, &sp); pthread_attr_setstacksize(&a, 512 * 1024);
     sigset_t tout, avant; sigfillset(&tout); pthread_sigmask(SIG_BLOCK, &tout, &avant);
@@ -684,5 +690,6 @@ __attribute__((constructor)) static void debut(void)
     pthread_sigmask(SIG_SETMASK, &avant, NULL); pthread_attr_destroy(&a);
     if (r) return;
     atomic_store(&etat, ML_ACTIF); hook_enable();
+    if (atomic_load(&web)) web_regler(1);
     garde("sans-ecran", p, sizeof p); if (access(p, F_OK)) affiche_debut();      // un fichier « sans-ecran » coupe la page du launcher
 }

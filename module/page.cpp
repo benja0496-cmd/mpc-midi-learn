@@ -1,5 +1,6 @@
 // La page du launcher : la meme logique que le plugin (ecran.hpp), dessinee ici a partir de page.dat (fait par paquet.py).
 #include "affiche.h"
+#include "web.h"
 #include "../plugin/src/ecran.hpp"
 #include <cstdlib>
 #include <cmath>
@@ -36,6 +37,13 @@ public:
         const int g = geste_; geste_ = NACT;
         tour(g, force_, t);
         force_ = false;
+        if (t >= web_)                                                                       // etat de la page web, deux fois par seconde
+        {
+            web_ = t + 500;
+            char ad[40]; const int w = web_etat(ad, sizeof ad);
+            push(P_WEB, w != 0);
+            texte(T_WEB, !w ? tr("éteinte", "off") : w < 0 ? tr("port occupé", "port in use") : *ad ? ad : tr("pas de réseau", "no network"), false);
+        }
         if (!sale_ || t < prochain_) return false;
         sale_ = false; prochain_ = t + 40;
         dessine(px);
@@ -56,6 +64,7 @@ public:
         }
         if (e < 0 || sous(x, y) != e) return false;
         if (e_[e].a == FERMER) return true;
+        if (e_[e].a == WEB) { learn_web(!val_[P_WEB]); web_ = 0; }
         if (e_[e].a < NACT) geste_ = e_[e].a;
         return false;
     }
@@ -98,7 +107,7 @@ private:
     std::string bandeau_, bnom_;
     uint32_t bid_ = 0;
     int brev_ = -1;
-    enum { FERMER = 100 };
+    enum { FERMER = 100, WEB = 101 };
     void push(int i, int v) override { if (val_[i] != v) { val_[i] = v; sale_ = true; } }
     void texte(int i, const std::string& s, bool) override { if (textes_[i] != s) { textes_[i] = s; sale_ = true; } }
     bool visible(const Elem& e) const
@@ -197,7 +206,7 @@ private:
     int val_[P_TEXT] = {}, geste_ = NACT, appui_ = -1, x0_ = 0, y0_ = 0;
     std::string textes_[NTEXT];
     bool sale_ = true, force_ = true;
-    long long prochain_ = 0;
+    long long prochain_ = 0, web_ = 0;
 };
 Page* g_page = nullptr;
 template <class F> int proteger(F f) { try { return f(); } catch (...) { return -1; } }

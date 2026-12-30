@@ -1,4 +1,4 @@
-MIDI Learn (ABRACADABJA) 0.9.1 beta - launcher            https://github.com/benja0496-cmd/mpc-midi-learn
+MIDI Learn (ABRACADABJA) 0.10.1 beta - launcher            https://github.com/benja0496-cmd/mpc-midi-learn
 
 FRANCAIS
 Le moteur demarre tout seul avec la MPC. Le launcher ne fait qu'ouvrir l'ecran, par-dessus la MPC, sans l'arreter.
@@ -9,6 +9,7 @@ Le MIDI Learn d'origine de la MPC : une macro de MPC Remap Control qui contient 
 Pour ouvrir sans craquement : le raccourci « MIDI Learn » de MPC Remap Control (double appui sur Locate). Le meme geste referme.
 Pour que ce raccourci ouvre de nouveau l'ecran d'origine : creer un fichier vide /data/mpc-addins/midi-learn/sans-raccourci
 Il faut Addin Restore (Open MPC). Si l'icone n'ouvre rien : eteignez et rallumez la MPC, puis touchez-la de nouveau.
+Page web pour le PC : touchez WEB en haut de la page, puis tapez l'adresse affichee dans le navigateur du PC (meme reseau).
 Langue : le bouton FR | EN, en bas de l'ecran.
 Couper seulement l'ecran du launcher : creer un fichier vide /data/mpc-addins/midi-learn/sans-ecran, puis redemarrer.
 Tout retirer : sh /data/mpc-addins/midi-learn/retirer.sh, puis supprimer ce dossier.
@@ -22,6 +23,7 @@ The MPC's own MIDI Learn: a macro in MPC Remap Control with only MIDI Learn in i
 To open it with no crackle: the "MIDI Learn" view of MPC Remap Control (double press Locate). The same gesture closes it.
 To get the MPC's own page back on that shortcut: create an empty file /data/mpc-addins/midi-learn/sans-raccourci
 Addin Restore (Open MPC) is needed. If the icon opens nothing: turn the MPC off and on, then tap it again.
+Web page for a computer: tap WEB at the top of the page, then type the address shown in the computer's browser (same network).
 Language: the FR | EN button, at the bottom of the page.
 To turn off only the launcher's page: create an empty file /data/mpc-addins/midi-learn/sans-ecran, then restart.
 To remove everything: sh /data/mpc-addins/midi-learn/retirer.sh, then delete this folder.
