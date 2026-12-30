@@ -80,7 +80,7 @@ If the address does not open, run `ssh -L 8377:localhost:8377 root@MPC_ADDRESS`,
 
 ## Status
 
-Used by its author on one MPC Live III with MPC OS 3.11, up to version 0.9. Version 0.10 adds the web page, tested in a browser with a simulated MPC. Version 0.10.1 corrects the controller shown for the MPC's own learns: the last one you move is right. Reports are welcome: open an [issue](../../issues).
+Used by its author on one MPC Live III with MPC OS 3.11, including the web page added in version 0.10. Version 0.10.1 corrects the controller shown for the MPC's own learns: the last one you move is right. Reports are welcome: open an [issue](../../issues).
 
 **Use it at your own risk.** It loads a library into the MPC program and draws over its screen, which Akai does not support: an MPC OS update can break it. After three failed starts in a row, the module switches itself off. It is not made or supported by Akai / inMusic.
 
